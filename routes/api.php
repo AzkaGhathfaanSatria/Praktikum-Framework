@@ -3,21 +3,14 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HarvestController;
+use App\Http\Controllers\PanenController;
 
-// Rute Autentikasi
+// Rute publik
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-// Rute Terproteksi (Hanya bisa diakses jika punya token)
+// Rute terproteksi Sanctum
 Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('harvests', HarvestController::class);
-});
-
-// Rute publik (untuk daftar dan login)
-Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login', [AuthController::class, 'login']);
-
-// Rute yang butuh token (protected)
-Route::middleware('auth:sanctum')->group(function () {
-    Route::apiResource('harvests', PanenController::class);
+    Route::apiResource('panens', PanenController::class); // sesuaikan nama endpoint sub-klaster kamu
 });
